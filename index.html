@@ -216,7 +216,6 @@ const orgs=new Set(D.flatMap(e=>e.m?e.m.map(nm):[e.o.split(':')[0]]));
 $('tot').textContent=`This briefing covers ${D.length} incidents disclosed from 1 to 23 December 2026, involving more than ${Math.floor((orgs.size-1)/10)*10} organisations.`;
 $('bars').innerHTML=B.map(b=>`<div class="bar"><p><span class="n">${b[1]}</span>${b[0]}</p><i style="width:${b[2]/14e4}%"></i></div>`).join('');
 $('s').innerHTML+=[...new Set(D.map(e=>e.s))].sort().map(s=>`<option>${s}</option>`).join('');
-const post=e=>`${e.o}, reported ${e.d[0].toLowerCase()+e.d.slice(1)} 2026${e.t?` (${T[e.t].toLowerCase()})`:''}\n\n${e.w}\n\nWhat was exposed: ${e.x}\n\nHow it happened: ${e.c}.\n\nWhat can the rest of us take from it?\n\n${e.l}\n\nSource: ${e.u}\n\n#CyberSecurity #DataBreach #Australia`;
 const link=(u,n)=>`<a href="${esc(u)}">${esc(n)}</a>`;
 let max=STEP;
 const draw=()=>{const q=$('q').value.trim().toLowerCase(),s=$('s').value,v=$('r').value,has=t=>t.toLowerCase().includes(q);
@@ -226,7 +225,7 @@ const draw=()=>{const q=$('q').value.trim().toLowerCase(),s=$('s').value,v=$('r'
  $('more').hidden=n>=r.length;$('more').textContent=`Show ${Math.min(STEP,r.length-n)} more`;
  $('list').innerHTML=r.slice(0,n).map(e=>{const t=e.t||0;return `<article><div><h3 tabindex="-1">${esc(e.o)}</h3><p class="small">${e.d} · ${e.s}</p><span class="tag${K[t]}">${T[t]}</span></div>
  <div><b>What happened</b><p>${esc(e.w)}</p><b>What was exposed</b><p>${esc(e.x)}</p><b>How it happened</b><p>${esc(e.c)}</p></div>
- <div><b>How to reduce this risk</b><p>${esc(e.l)}</p><button type="button" data-i="${D.indexOf(e)}" aria-label="Copy ${esc(e.o)} as a post">Copy as a post</button><p class="small" style="margin-top:10px">Source: ${link(e.u,e.n)}${e.u2?' and '+link(e.u2,e.n2):''}</p></div>${e.h?`<details${q&&e.m.some(m=>has(nm(m)))?' open':''}><summary>${e.h} (${e.m.length})</summary><p>${e.m.map(m=>Array.isArray(m)?link(m[1],m[0]):esc(m)).join(', ')}</p></details>`:''}</article>`}).join('')};
+ <div><b>How to reduce this risk</b><p>${esc(e.l)}</p><p class="small" style="margin-top:10px">Source: ${link(e.u,e.n)}${e.u2?' and '+link(e.u2,e.n2):''}</p></div>${e.h?`<details${q&&e.m.some(m=>has(nm(m)))?' open':''}><summary>${e.h} (${e.m.length})</summary><p>${e.m.map(m=>Array.isArray(m)?link(m[1],m[0]):esc(m)).join(', ')}</p></details>`:''}</article>`}).join('')};
 // "Could you be affected?" check. Runs only in the browser; picks are never stored or sent.
 // k: types of sensitive data, by entry name. Add an entry here if identity documents, money, passwords or health details were exposed.
 const KIND={'nib and GU Health':'card','AMP Bank: Simpology':'id','Wild Secrets (PHE International)':'card','Kantoko':'id health','Fair Go Finance':'id card health','Workforce Health Assessors':'id health','Funraisin: donation pages':'card','My Aged Care':'id health','James Cook University, Singapore':'id','4WD Supacentre: checkout':'card','Regional Australia Bank':'card','ForHealth':'health','St Vincent’s Hospital Melbourne':'health','Maytronics Australia':'pw','Crown Resorts':'id','Monash IVF':'card health','Cabrini Health':'health'};
@@ -249,9 +248,6 @@ opts();
 const reset=()=>{max=STEP;draw()};
 $('q').addEventListener('input',reset);$('s').addEventListener('change',reset);$('r').addEventListener('change',reset);
 $('more').addEventListener('click',()=>{const k=max;max+=STEP;draw();$('list').children[k]?.querySelector('h3').focus({preventScroll:true})});
-$('list').addEventListener('click',async v=>{const b=v.target.closest('button');if(!b)return;
- try{await navigator.clipboard.writeText(post(D[b.dataset.i]));b.textContent='Copied'}catch{b.textContent='Couldn’t copy'}
- setTimeout(()=>b.textContent='Copy as a post',2000)});
 const h=window.claude?.hot,start=d=>{if(d?.q)$('q').value=d.q;if(d?.s)$('s').value=d.s;if(d?.r)$('r').value=d.r;if(d?.max)max=d.max;draw()};
 h?.snapshot?.(()=>({q:$('q').value,s:$('s').value,r:$('r').value,max}));
 const L=$('loss'),to=+L.dataset.to;if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver'in window)new IntersectionObserver((v,o)=>{if(!v[0].isIntersecting)return;o.disconnect();const end=L.textContent;setTimeout(()=>{over=1;L.textContent=end},2000);let over=0;const t0=performance.now(),f=t=>{if(over)return;const k=Math.min(1,Math.max(0,(t-t0)/1600));L.textContent='A$'+Math.round(to*(1-(1-k)**3)).toLocaleString('en-AU');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}).observe(L);
