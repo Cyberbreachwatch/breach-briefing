@@ -218,6 +218,6 @@ $('list').addEventListener('click',async v=>{const b=v.target.closest('button');
  setTimeout(()=>b.textContent='Copy as a post',2000)});
 const h=window.claude?.hot,start=d=>{if(d?.q)$('q').value=d.q;if(d?.s)$('s').value=d.s;if(d?.r)$('r').value=d.r;if(d?.max)max=d.max;draw()};
 h?.snapshot?.(()=>({q:$('q').value,s:$('s').value,r:$('r').value,max}));
-const L=$('loss'),to=+L.dataset.to;if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver'in window)new IntersectionObserver((v,o)=>{if(!v[0].isIntersecting)return;o.disconnect();const t0=performance.now(),f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/1600));L.textContent='A$'+Math.round(to*(1-(1-k)**3)).toLocaleString('en-AU');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}).observe(L);
+const L=$('loss'),to=+L.dataset.to;if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver'in window)new IntersectionObserver((v,o)=>{if(!v[0].isIntersecting)return;o.disconnect();const end=L.textContent;setTimeout(()=>{over=1;L.textContent=end},2000);let over=0;const t0=performance.now(),f=t=>{if(over)return;const k=Math.min(1,Math.max(0,(t-t0)/1600));L.textContent='A$'+Math.round(to*(1-(1-k)**3)).toLocaleString('en-AU');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}).observe(L);
 draw();h?.ready?h.ready(start):start(h?.data);
 }</script></body></html>
