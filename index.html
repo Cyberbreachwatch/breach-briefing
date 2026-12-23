@@ -37,6 +37,11 @@ article b{display:block;margin-bottom:2px}article p+b{margin-top:12px}
 .claim{background:light-dark(#fbe3dd,#5a2417);color:light-dark(#8a2412,#ffd9cf)}
 button{min-height:44px;margin-top:14px;padding:0 16px;font:600 15px "Instrument Sans",sans-serif;background:var(--btn);color:var(--btnt);border:0;border-radius:4px;cursor:pointer}
 button:hover{opacity:.88}
+.chk .in{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px 64px}.chk .full{grid-column:1/-1}
+.chk label{display:block;margin-top:18px}.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pick button{margin:0;background:var(--tint);color:var(--ink);border:1px solid var(--soft);font-weight:400;max-width:100%;text-align:left}.pick button[aria-pressed=true]{background:var(--btn);color:var(--btnt);border-color:var(--btn);font-weight:600}
+.res{border-top:1px solid var(--line);padding:16px 0}.res h3{margin-bottom:4px}.res .tag{margin:0 0 6px}
+.chk aside p+p,.todo li+li{margin-top:12px}.chk aside h3{margin-bottom:8px}.todo{margin:10px 0 0;padding-left:20px;max-width:70ch}
 .wait{background:light-dark(#fdf0d0,#4a3710);color:light-dark(#6b4700,#ffe3a3)}
 details{grid-column:1/-1}summary{font-weight:600;min-height:44px;display:list-item;padding:9px 0;cursor:pointer}details p{max-width:none}
 [hidden]{display:none!important}
@@ -51,11 +56,12 @@ details{grid-column:1/-1}summary{font-weight:600;min-height:44px;display:list-it
 footer{background:var(--deep);color:#fff}
 .foot{display:grid;grid-template-columns:1fr 1.4fr;gap:28px 56px}.foot h2{font-size:21px;margin-bottom:10px}.foot p+p{margin-top:8px}.t{white-space:nowrap}
 @media(max-width:820px){article{grid-template-columns:minmax(0,1fr)}.act ol{grid-template-columns:1fr 1fr}}
-@media(max-width:700px){.hero .in,.cost .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.chk .in,.hero .in,.cost .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.chk aside{order:3}}
 @media(max-width:560px){.tools,.act ol,.foot,.ask li{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <header><div class="brand"><div class="in">Secret Wars: Australian Breach Briefing</div></div><div class="hero"><div class="band"><div class="in"><div><h1>What Australia’s December breaches teach us</h1>
-<p class="lead"><span id="tot"></span> See what was exposed in each one, and what business leaders can do about the same risk.</p></div><section aria-label="People affected in the largest incidents"><div id="bars"></div><p class="small">People or records affected, as stated in reporting to 23 December 2026. Bars are to scale, except the two smallest, which are widened so you can see them. Don’t add them together: the same person can be in several.</p></section></div></div></div></header>
+<p class="lead"><span id="tot"></span> See what was exposed in each one, and what business leaders can do about the same risk. <a href="#check">Check whether you could be affected</a>.</p></div><section aria-label="People affected in the largest incidents"><div id="bars"></div><p class="small">People or records affected, as stated in reporting to 23 December 2026. Bars are to scale, except the two smallest, which are widened so you can see them. Don’t add them together: the same person can be in several.</p></section></div></div></div></header>
 <section class="band cost"><div class="in"><div><h2>The estimated financial cost</h2>
 <p class="big" id="loss" data-to="1100000000">A$1,100,000,000</p>
 <p>Lost sales at Woolworths alone from October to December 2026, as estimated by investment bank UBS. <a href="https://www.afr.com/companies/retail/woolworths-hack-threatens-1-1b-sales-hit-spillover-to-endeavour-20261222-p61nh9">Australian Financial Review, 22 December</a></p></div>
@@ -63,6 +69,17 @@ footer{background:var(--deep);color:#fff}
 <li><b>A$257 million</b>UBS’s estimate of the hit to Woolworths’ operating profit in the December quarter, made before its latest sales estimate. <a href="https://www.marketindex.com.au/news/woolworths-cyber-attack-could-cost-more-than-1-billion-in-sales-heres-what-it-means-for-earnings">Market Index, 17 December</a></li>
 <li><b>A$10 million to A$20 million</b>Profit hit expected by Inghams, a poultry supplier to Woolworths, for the half-year to 26 December. <a href="https://finance.yahoo.com/markets/stocks/articles/inghams-pulls-guidance-woolworths-cyber-123314402.html">Just Food, 15 December</a></li></ul>
 <p class="small note">Don’t add these figures together: they overlap, and lost sales are not the same as lost profit. Some of those sales went to competitors: Coles reported <a href="https://www.marketscreener.com/news/coles-gets-us-233-6-million-sales-boost-from-cyber-attack-on-rival-ce7959dad881f221">about A$360 million in extra sales</a> from 8 to 22 December. We found no published dollar figure for the other breached organisations, so the full cost isn’t known. This isn’t a live count. Figures checked 23 December 2026.</p></div></section>
+<section class="band chk" id="check"><div class="in"><div><h2>Could you be affected?</h2>
+<p style="margin-top:10px">Choose the organisations you’ve dealt with to see what was exposed and what to do next. This can’t tell you whether your own records were taken. Only the organisation can confirm that.</p>
+<label for="ck">Find an organisation<input id="ck" type="search" autocomplete="off" placeholder="Try Kmart or Bonds"></label>
+<div class="pick" id="opts" role="group" aria-label="Organisations"></div>
+<p class="small" id="ckn" role="status" style="margin-top:10px"></p>
+<p class="small">Your choices stay on this device. They aren’t sent or saved.</p></div>
+<aside><h3>Check your email address</h3>
+<p><a href="https://haveibeenpwned.com/">Have I Been Pwned</a> is a free service that shows which known breaches include your email address. Australia’s cyber security agency <a href="https://www.cyber.gov.au/report-and-recover/recover-from/data-breaches">mentions it in its advice</a>.</p>
+<p>Of the breaches on this page, we found only DoorDash and Nestlé listed there on 23 December 2026. A clear result doesn’t rule you out of the others.</p>
+<p><b>Don’t search for the stolen data</b>, and don’t give your details to anyone who offers to look for you.</p></aside>
+<div class="full" id="out" aria-live="polite"></div></div></section>
 <main class="band"><div class="in"><h2>Incidents and lessons</h2>
 <div class="tools"><label for="q">Search<input id="q" type="search" placeholder="Try a company, or payment"></label>
 <label for="s">Sector<select id="s"><option value="">All sectors</option></select></label>
@@ -210,6 +227,25 @@ const draw=()=>{const q=$('q').value.trim().toLowerCase(),s=$('s').value,v=$('r'
  $('list').innerHTML=r.slice(0,n).map(e=>{const t=e.t||0;return `<article><div><h3 tabindex="-1">${esc(e.o)}</h3><p class="small">${e.d} · ${e.s}</p><span class="tag${K[t]}">${T[t]}</span></div>
  <div><b>What happened</b><p>${esc(e.w)}</p><b>What was exposed</b><p>${esc(e.x)}</p><b>How it happened</b><p>${esc(e.c)}</p></div>
  <div><b>How to reduce this risk</b><p>${esc(e.l)}</p><button type="button" data-i="${D.indexOf(e)}" aria-label="Copy ${esc(e.o)} as a post">Copy as a post</button><p class="small" style="margin-top:10px">Source: ${link(e.u,e.n)}${e.u2?' and '+link(e.u2,e.n2):''}</p></div>${e.h?`<details${q&&e.m.some(m=>has(nm(m)))?' open':''}><summary>${e.h} (${e.m.length})</summary><p>${e.m.map(m=>Array.isArray(m)?link(m[1],m[0]):esc(m)).join(', ')}</p></details>`:''}</article>`}).join('')};
+// "Could you be affected?" check. Runs only in the browser; picks are never stored or sent.
+// k: types of sensitive data, by entry name. Add an entry here if identity documents, money, passwords or health details were exposed.
+const KIND={'nib and GU Health':'card','AMP Bank: Simpology':'id','Wild Secrets (PHE International)':'card','Kantoko':'id health','Fair Go Finance':'id card health','Workforce Health Assessors':'id health','Funraisin: donation pages':'card','My Aged Care':'id health','James Cook University, Singapore':'id','4WD Supacentre: checkout':'card','Regional Australia Bank':'card','ForHealth':'health','St Vincent’s Hospital Melbourne':'health','Maytronics Australia':'pw','Crown Resorts':'id','Monash IVF':'card health','Cabrini Health':'health'};
+const ALIAS={'Woolworths':'everyday rewards woolies big w','Dan Murphy’s':'my dans endeavour','Village Roadshow Theme Parks':'movie world sea world wet n wild','Abnormal Beauty Company (The Ordinary)':'deciem','Origin’s 1Bill':'origin energy','TFE Hotels':'','Queensland Department of Justice':'court','Boost Juice':'retail zoo','My Aged Care':'government','NSW Corrective Services':'prison just connect'};
+const O=new Map(),addO=(n,e)=>{O.has(n)||O.set(n,[]);O.get(n).push(e)};
+D.forEach(e=>{if(e.t===1)return;if(e.m)e.m.forEach(m=>addO(nm(m),e));if(!e.m)addO(e.o.split(':')[0],e);if(e.o.startsWith('Funraisin'))addO('Another charity using Funraisin',e)});
+const POP=['Woolworths','Australia Post','Bunnings','Kmart','David Jones','JB Hi-Fi','Officeworks','nib and GU Health'],picks=new Set(),norm=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g,'');
+const DO=[['id','<b>Identity documents:</b> contact the agency that issued the document and ask about a replacement. Consider asking the credit reporting bodies for a <a href="https://www.oaic.gov.au/privacy/your-privacy-rights/data-breaches/respond-to-a-data-breach-notification">ban on your credit report</a>.'],['card','<b>Payment or bank details:</b> call your bank on the number on your card, ask whether to replace it, and check recent transactions.'],['pw','<b>Passwords:</b> change the password there and anywhere else you used it. Turn on multi-factor login.'],['health','<b>Health information:</b> if anyone threatens to release it, don’t pay or reply. <a href="https://www.cyber.gov.au/submit-a-report">Report it</a> and ask IDCARE for support.']];
+const opts=()=>{const q=norm($('ck').value.trim()),all=[...O.keys()].sort((a,b)=>a.localeCompare(b));
+ const f=q?all.filter(n=>norm(n+' '+(ALIAS[n]||'')).includes(q)).sort((a,b)=>norm(b).startsWith(q)-norm(a).startsWith(q)):POP;
+ const show=[...new Set([...picks,...f.slice(0,10)])];
+ $('opts').innerHTML=show.map(n=>`<button type="button" data-n="${esc(n)}" aria-pressed="${picks.has(n)}">${esc(n)}</button>`).join('');
+ $('ckn').textContent=!q?`${O.size} organisations to choose from. Type to search.`:f.length?f.length>10?`${f.length} matches. Keep typing to narrow them.`:'':'No match on this page. That doesn’t mean your data is safe: some breaches aren’t reported yet or aren’t listed here.'};
+const result=()=>{const es=[...picks].flatMap(n=>O.get(n)),ks=new Set(es.flatMap(e=>(KIND[e.o]||'').split(' ')));
+ $('out').innerHTML=!picks.size?'':[...picks].map(n=>`<div class="res"><h3>${esc(n)}</h3>${O.get(n).map(e=>{const own=(e.m||[]).find(m=>Array.isArray(m)&&m[0]===n),l=own&&!e.q?link(own[1],'Read more about '+n):link(e.u,e.n);return `<span class="tag${K[e.t||0]}">${T[e.t||0]}</span><p><b>What was exposed:</b> ${esc(e.x)}</p><p class="small">Disclosed ${e.d[0].toLowerCase()+e.d.slice(1)}</p><p class="small" style="margin-bottom:10px">Source: ${l}</p>`}).join('')}</div>`).join('')+
+ `<div class="res"><h3>What to do now</h3><ul class="todo"><li><b>Ask the organisation</b> whether your information was involved. Use the contact details on its own website. If you’ve heard nothing, that doesn’t mean you’re clear.</li>${DO.filter(d=>ks.has(d[0])).map(d=>`<li>${d[1]}</li>`).join('')}<li><b>Expect scams</b> that use your real details. Don’t click links in messages about a breach. Contact the organisation yourself instead.</li><li><b>Protect your email account first.</b> Give it a unique password and turn on multi-factor login.</li><li><b>If your identity has been misused,</b> call IDCARE, the national identity and cyber support service, on <span class="t">1800 595 160</span>.</li></ul></div>`};
+$('ck').addEventListener('input',opts);
+$('opts').addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;const n=b.dataset.n;picks.has(n)?picks.delete(n):picks.add(n);$('ck').value='';opts();result();[...$('opts').children].find(x=>x.dataset.n===n)?.focus({preventScroll:true})});
+opts();
 const reset=()=>{max=STEP;draw()};
 $('q').addEventListener('input',reset);$('s').addEventListener('change',reset);$('r').addEventListener('change',reset);
 $('more').addEventListener('click',()=>{const k=max;max+=STEP;draw();$('list').children[k]?.querySelector('h3').focus({preventScroll:true})});
